@@ -42,30 +42,6 @@ io.on("connection", (socket) => {
     publishPresence();
   });
 
-  async function loadHistory() {
-    try {
-      const [rows] = await pool.query(`
-      SELECT id, sender_name, body, created_at
-      FROM messages
-      ORDER BY created_at DESC, id DESC
-      LIMIT 100
-    `);
-
-      const history = rows.reverse().map((row) => ({
-        id: row.id,
-        name: row.sender_name,
-        text: row.body,
-        createdAt: row.created_at.toISOString(),
-      }));
-
-      socket.emit("chat-history", history);
-    } catch (error) {
-      console.error("Failed to load history:", error.message);
-      socket.emit("history-error");
-    }
-  }
-
-  loadHistory();
   console.log("User connected:", socket.id);
 
   socket.on("typing", (data) => {

@@ -21,13 +21,6 @@ function App() {
     if (!joined) return;
     const timers = expiryTimers.current;
 
-    function receiveHistory(history) {
-      setMessages((previous) => {
-        const combined = new Map([...history, ...previous].map((item) => [item.id, item]));
-        return [...combined.values()].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
-      });
-    }
-
     function receiveMessage(message) {
       setMessages((previous) => previous.some((item) => item.id === message.id)
         ? previous : [...previous, message]);
@@ -61,7 +54,6 @@ function App() {
 
     socket.on("read-receipt", receiveReceipt);
     socket.on("presence-list", setPresence);
-    socket.on("chat-history", receiveHistory);
     socket.on("receive-message", receiveMessage);
     socket.on("user-typing", receiveTyping);
     socket.connect();
@@ -69,7 +61,6 @@ function App() {
     return () => {
       socket.off("read-receipt", receiveReceipt);
       socket.off("presence-list", setPresence);
-      socket.off("chat-history", receiveHistory);
       socket.off("receive-message", receiveMessage);
       socket.off("user-typing", receiveTyping);
       clearTimeout(stopTimer.current);
