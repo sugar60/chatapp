@@ -10,7 +10,7 @@ function WelcomeScreen({ name, setName, onEnter }) {
         <span className="art-bubble">···</span>
       </div>
       <p className="entry-kicker">REAL-TIME MESSAGING</p>
-      <h1 className="entry-title">Chat Room</h1>
+      <h1 className="entry-title">HI CHAT</h1>
       <p className="entry-description">Welcome to the conversation.</p>
       <section className="welcome-card" aria-label="Join the chat">
         <form className="guest-form" onSubmit={onEnter}>

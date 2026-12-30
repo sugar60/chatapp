@@ -162,7 +162,7 @@ function App() {
       <ThemeToggle />
       <header className="chat-header">
         <div className="chat-logo" aria-hidden="true">···</div>
-        <div><p className="chat-kicker">REAL-TIME MESSAGING</p><h1>Chat Room</h1></div>
+        <div><p className="chat-kicker">REAL-TIME MESSAGING</p><h1>HI CHAT</h1></div>
       </header>
       <div className="chat-layout">
         <aside className="chat-sidebar" aria-label="Chat participants">
