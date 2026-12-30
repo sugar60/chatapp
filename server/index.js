@@ -115,10 +115,25 @@ app.get("/", (req, res) => {
   res.send("Chat server is running!");
 });
 
+async function removeExpiredMessages() {
+  try {
+    const [result] = await pool.query(
+      "DELETE FROM messages WHERE created_at < DATE_SUB(NOW(3), INTERVAL 1 HOUR)"
+    );
+    if (result.affectedRows) {
+      console.log(`Removed ${result.affectedRows} expired messages`);
+    }
+  } catch (error) {
+    console.error("Message cleanup failed:", error.message);
+  }
+}
 async function startServer() {
   try {
     await pool.query("SELECT 1");
     console.log("MySQL connected!");
+
+    await removeExpiredMessages();
+    setInterval(removeExpiredMessages, 60_000).unref();
 
     const port = process.env.PORT || 3000;
     server.listen(port, () => {

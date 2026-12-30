@@ -16,6 +16,19 @@ function App() {
   const followMessages = useRef(true);
   const stopTimer = useRef(null);
   const expiryTimers = useRef(new Map());
+  useEffect(() => {
+    if (!joined) return;
+    function removeExpiredMessages() {
+      const cutoff = Date.now() - 60 * 60 * 1000;
+      setMessages((previous) => {
+        const remaining = previous.filter((item) => new Date(item.createdAt).getTime() >= cutoff);
+        return remaining.length === previous.length ? previous : remaining;
+      });
+    }
+    removeExpiredMessages();
+    const timer = setInterval(removeExpiredMessages, 60_000);
+    return () => clearInterval(timer);
+  }, [joined]);
 
   useEffect(() => {
     if (!joined) return;
