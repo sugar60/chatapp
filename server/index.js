@@ -1,4 +1,5 @@
 const express = require("express");
+const path = require("node:path");
 const { randomUUID } = require("node:crypto");
 const pool = require("./db");
 const http = require("http");
@@ -132,6 +133,8 @@ io.on("connection", (socket) => {
   });
 });
 
+app.use(express.static(path.join(__dirname, "..", "client", "dist")));
+
 app.get("/", (req, res) => {
   res.send("Chat server is running!");
 });
@@ -141,8 +144,9 @@ async function startServer() {
     await pool.query("SELECT 1");
     console.log("MySQL connected!");
 
-    server.listen(3000, () => {
-      console.log("Chat server running on port 3000");
+    const port = process.env.PORT || 3000;
+    server.listen(port, () => {
+      console.log(`Chat server running on port ${port}`);
     });
   } catch (error) {
     console.error("Database connection failed:", error.message);
@@ -150,3 +154,4 @@ async function startServer() {
 }
 
 startServer();
+
